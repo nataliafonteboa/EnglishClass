@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Review Quiz: Basic/Intermediate</title>
+    <!-- Loads Tailwind CSS for quick and responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Sets the Inter font as default */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Styles for page scrolling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #6366f1; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background-color: #e5e7eb; }
+
+        /* Style for line breaks in pre-formatted text (for the rationale) */
+        .whitespace-pre-wrap {
+            white-space: pre-wrap;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#6366f1',
+                        'correct': '#10b981', /* Green 500 */
+                        'incorrect': '#ef4444', /* Red 500 */
+                        'warning': '#f59e0b', /* Amber 500 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl p-6 sm:p-10">
+
+        <!-- Header -->
+        <header class="text-center mb-10 border-b pb-4">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-primary">Essential English Grammar Review</h1>
+            <p class="mt-2 text-xl text-gray-600">Basic/Intermediate Transition (25 Questions)</p>
+        </header>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-8"></form>
+
+        <!-- Quiz Actions -->
+        <div class="mt-12 pt-6 border-t flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <button onclick="checkAnswers(event)" class="w-full sm:w-auto px-8 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary focus:ring-opacity-50">
+                Check Answers
+            </button>
+            <div id="score-summary" class="text-2xl font-bold text-gray-800 hidden">
+                Score: <span id="score-value" class="text-primary">0/25</span>
+            </div>
+        </div>
+
+        <!-- Quiz Data (Embedded in JS) -->
+        <script>
+            // Quiz data in JSON format
+            const quizData = [
+                {
+                    "questionNumber": 1,
+                    "question": "Which sentence correctly uses the infinitive with 'to' to express **purpose**?",
+                    "answerOptions": [
+                        { "text": "She went to the gym getting fit.", "rationale": "O gerúndio ('getting fit') não é usado para expressar o propósito de ir a um lugar; a forma correta seria o Infinitive com 'to'.", "isCorrect": false },
+                        { "text": "To eat healthy is important for your well-being.", "rationale": "Embora gramaticalmente correto, o 'to eat' atua como sujeito da frase, e não como indicador de propósito de uma ação anterior.", "isCorrect": false },
+                        { "text": "He saved money to buy a new computer.", "rationale": "O **Infinitive com 'to'** é corretamente usado aqui para indicar a razão ou o propósito ('a fim de comprar') da ação de guardar dinheiro.", "isCorrect": true },
+                        { "text": "They consider to travel abroad next year.", "rationale": "O verbo 'consider' é seguido pelo **Gerund** ('travelling'), e não pelo Infinitive com 'to'.", "isCorrect": false }
+                    ],
+                    "hint": "O Infinitive de propósito pode ser substituído por 'in order to' para testar a correção da frase."
+                },
+                {
+                    "questionNumber": 2,
+                    "question": "Select the option that completes the sentence with the structure **verb + object + to-infinitive**:\n\nMy teacher ____ (advise) us ____ (read) more books.",
+                    "answerOptions": [
+                        { "text": "advised / reading", "rationale": "O verbo 'advise' requer o objeto ('us') seguido pelo **Infinitive com 'to'** ('to read'), e não pelo gerúndio.", "isCorrect": false },
+                        { "text": "advised / to read", "rationale": "Verbos como 'advise', 'allow', 'persuade' e 'tell' usam a estrutura 'verbo + objeto + **to-infinitive**' para indicar a ação que se espera do objeto.", "isCorrect": true },
+                        { "text": "advise / read", "rationale": "A forma 'read' não é o Infinitive com 'to', e 'advise' não está conjugado no passado, conforme o contexto sugerido.", "isCorrect": false },
+                        { "text": "to advise / to read", "rationale": "O primeiro verbo deve estar conjugado no passado, não no Infinitive.", "isCorrect": false }
+                    ],
+                    "hint": "Esta estrutura é usada quando o sujeito faz com que outra pessoa realize uma ação."
+                },
+                {
+                    "questionNumber": 3,
+                    "question": "What is the correct form to complete the sentence after an adjective of emotion or opinion?\n\nI was really sad ____ (hear) about the bad news.",
+                    "answerOptions": [
+                        { "text": "hearing", "rationale": "O gerúndio é usado após preposições ou certos verbos, mas não é a forma padrão para completar uma estrutura com 'Adjective + Infinitive'.", "isCorrect": false },
+                        { "text": "to hear", "rationale": "O **Infinitive com 'to'** é usado após adjetivos (como 'sad', 'happy', 'surprised') para indicar a causa da emoção.", "isCorrect": true },
+                        { "text": "hear", "rationale": "A forma base ('hear') não é usada sozinha neste contexto após o adjetivo.", "isCorrect": false },
+                        { "text": "heard", "rationale": "O passado ('heard') é incorreto; a causa da tristeza é expressa com o Infinitive.", "isCorrect": false }
+                    ],
+                    "hint": "A causa de um sentimento (alegre, triste, surpreso) é geralmente expressa com o Infinitive."
+                },
+                {
+                    "questionNumber": 4,
+                    "question": "In which case is the **Gerund** the only possible verb form to complete the sentence?",
+                    "answerOptions": [
+                        { "text": "After the adjective 'easy' ('It is easy to solve').", "rationale": "Após adjetivos como 'easy', o Infinitive com 'to' é a forma exigida ('to solve').", "isCorrect": false },
+                        { "text": "After most prepositions ('He is good at...').", "rationale": "A regra geral é que, após qualquer preposição (exceto 'to' em alguns casos), o verbo deve estar no **Gerund** ('He is good at solving').", "isCorrect": true },
+                        { "text": "To express a purpose ('I stopped to drink').", "rationale": "Para expressar propósito, o **Infinitive com 'to'** é a forma exigida ('to drink').", "isCorrect": false },
+                        { "text": "After the verb 'decide' ('They decided to travel').", "rationale": "O verbo 'decide' é seguido pelo **Infinitive com 'to'** ('to travel').", "isCorrect": false }
+                    ],
+                    "hint": "Pense na regra fundamental que governa a relação entre preposições e verbos."
+                },
+                {
+                    "questionNumber": 5,
+                    "question": "What is the difference in meaning between 'I regret **to tell** you' and 'I regret **telling** you'?",
+                    "answerOptions": [
+                        { "text": "'Regret to tell' means regretting something done, and 'regret telling' means regretting what is about to be said.", "rationale": "A ordem está invertida. 'Regret telling' lamenta algo já feito, e 'regret to tell' é uma forma polida de começar uma má notícia.", "isCorrect": false },
+                        { "text": "'Regret to tell' is a formal introduction to deliver bad news, and 'regret telling' is a lament for a past action (having told).", "rationale": "Esta é a distinção correta. O **Infinitive** ('to tell') indica algo futuro ou uma introdução formal, e o **Gerund** ('telling') refere-se a uma ação passada que se lamenta.", "isCorrect": true },
+                        { "text": "Both mean regretting something past, but 'regret to tell' is more emphatic.", "rationale": "Os dois têm significados fundamentalmente diferentes; um se refere ao presente/futuro e o outro ao passado.", "isCorrect": false },
+                        { "text": "The difference is only in style, both are interchangeable in daily use.", "rationale": "Eles não são intercambiáveis; a mudança entre Gerund e Infinitive altera o sentido do verbo 'regret'.", "isCorrect": false }
+                    ],
+                    "hint": "Verbos como 'regret', 'remember' e 'stop' mudam de significado dependendo de serem seguidos pelo Gerund ou pelo Infinitive."
+                },
+                {
+                    "questionNumber": 6,
+                    "question": "Fill the gap with the Gerund required by the verb:\n\nWould you mind ____ (open) the window, please.",
+                    "answerOptions": [
+                        { "text": "to open", "rationale": "O verbo 'mind' (importar-se) é um dos verbos que exigem o **Gerund** para completar a sua ação, e não o Infinitive com 'to'.", "isCorrect": false },
+                        { "text": "open", "rationale": "A forma base ('open') é incorreta; o verbo 'mind' exige o Gerund.", "isCorrect": false },
+                        { "text": "opening", "rationale": "O verbo 'mind' é sempre seguido pelo **Gerund** (verbo + -ing), neste caso, 'opening'.", "isCorrect": true },
+                        { "text": "opened", "rationale": "O passado ('opened') é incorreto.", "isCorrect": false }
+                    ],
+                    "hint": "Verbos frequentemente usados em pedidos polidos, como 'mind', exigem o Gerund."
+                },
+                {
+                    "questionNumber": 7,
+                    "question": "Which option correctly completes the sentence with a Gerund after the preposition?\n\nI apologized for ____ (not/return) the call sooner.",
+                    "answerOptions": [
+                        { "text": "to not return", "rationale": "Após a preposição 'for', é exigido o Gerund, e a negação é colocada antes dele.", "isCorrect": false },
+                        { "text": "not returning", "rationale": "O verbo deve estar no **Gerund** ('returning') por vir após a preposição 'for', e a negação ('not') deve preceder o Gerund.", "isCorrect": true },
+                        { "text": "not to return", "rationale": "A preposição 'for' exige o Gerund, não o Infinitive.", "isCorrect": false },
+                        { "text": "didn't return", "rationale": "Esta é uma forma conjugada completa do passado e não pode seguir uma preposição.", "isCorrect": false }
+                    ],
+                    "hint": "Para negar um Gerund, coloque a palavra 'not' imediatamente antes da forma -ing."
+                },
+                {
+                    "questionNumber": 8,
+                    "question": "What is the main function of the Gerund in 'Reading classic literature takes a long time'?",
+                    "answerOptions": [
+                        { "text": "Direct object complement.", "rationale": "O Gerund ('Reading') não está a completar o objeto direto; ele é a ação principal da frase.", "isCorrect": false },
+                        { "text": "Verb in the Present Continuous.", "rationale": "O Gerund aqui não faz parte do Present Continuous; está a funcionar como um substantivo.", "isCorrect": false },
+                        { "text": "Object of a preposition.", "rationale": "O Gerund não está a seguir uma preposição; está no início da frase.", "isCorrect": false },
+                        { "text": "Subject of the sentence, functioning as a noun.", "rationale": "O **Gerund** é a forma mais comum e gramaticalmente correta para usar uma ação ou atividade como o **sujeito** de uma frase.", "isCorrect": true }
+                    ],
+                    "hint": "Pense na função do termo 'Reading' dentro da frase: quem está a executar a ação do verbo 'takes'?"
+                },
+                {
+                    "questionNumber": 9,
+                    "question": "What is the difference in the origin of the obligation between 'Must' and 'Have to'?",
+                    "answerOptions": [
+                        { "text": "'Must' is used for the past and 'Have to' for the future.", "rationale": "Ambos são usados principalmente no presente. O 'Must' não possui forma própria no passado (usa-se 'had to').", "isCorrect": false },
+                        { "text": "'Must' expresses an obligation imposed by the speaker (internal obligation) and 'Have to' an external obligation (rule, circumstance).", "rationale": "Esta é a distinção principal e avançada: **'Must'** é mais pessoal/interno; **'Have to'** é mais objetivo/externo ou uma regra clara.", "isCorrect": true },
+                        { "text": "'Must' is only used in questions and 'Have to' in statements.", "rationale": "Ambos são usados em afirmações. 'Have to' é mais comum em perguntas e negações, mas 'Must' é usado em afirmações.", "isCorrect": false },
+                        { "text": "'Must' is a more formal modal than 'Have to'.", "rationale": "O grau de formalidade varia, mas não é a principal distinção gramatical de uso.", "isCorrect": false }
+                    ],
+                    "hint": "Pense em quem é o responsável pela regra: a pessoa que fala ou uma circunstância/autoridade externa."
+                },
+                {
+                    "questionNumber": 10,
+                    "question": "What is the correct form to express **prohibition** (and not lack of necessity) in the present?",
+                    "answerOptions": [
+                        { "text": "Do not have to", "rationale": "'Do not have to' significa 'falta de necessidade' (não precisa), e não proibição.", "isCorrect": false },
+                        { "text": "Don't must", "rationale": "'Must' não usa o auxiliar 'Do/Does' para ser negado, e a forma correta para proibição é 'mustn't'.", "isCorrect": false },
+                        { "text": "Must not / Mustn't", "rationale": "**'Must not'** ou **'Mustn't'** é o modal usado em inglês para expressar uma **proibição** ('é proibido', 'não deve').", "isCorrect": true },
+                        { "text": "Didn't have to", "rationale": "'Didn't have to' é a falta de necessidade no passado (não foi preciso).", "isCorrect": false }
+                    ],
+                    "hint": "Um dos modais tem um significado forte de 'não permitido'."
+                },
+                {
+                    "questionNumber": 11,
+                    "question": "Select the modal that expresses a strong **logical deduction** (conclusion) in the sentence:\n\nShe's carrying a suitcase and has a passport. She ____ be going on a trip.",
+                    "answerOptions": [
+                        { "text": "has to", "rationale": "'Has to' indica obrigação ou necessidade, não uma dedução forte baseada em evidências.", "isCorrect": false },
+                        { "text": "should", "rationale": "'Should' indica conselho ou expectativa, mas é muito mais fraco para uma dedução do que 'must'.", "isCorrect": false },
+                        { "text": "must", "rationale": "**'Must'** é a escolha correta para expressar uma **dedução** ou conclusão lógica forte ('deve estar').", "isCorrect": true },
+                        { "text": "might", "rationale": "'Might' expressa possibilidade fraca, não a conclusão óbvia que o contexto sugere.", "isCorrect": false }
+                    ],
+                    "hint": "Este modal é usado para dizer que algo é 'quase certo' com base no que se vê."
+                },
+                {
+                    "questionNumber": 12,
+                    "question": "Which modal should be used to express an obligation in the **past** (yesterday)?\n\nI ____ wake up early yesterday to catch the train.",
+                    "answerOptions": [
+                        { "text": "must", "rationale": "'Must' não possui forma para o passado e não pode ser usado para descrever uma obrigação no passado.", "isCorrect": false },
+                        { "text": "have to", "rationale": "'Have to' está no presente. A forma correta seria o passado de 'have to' ('had to').", "isCorrect": false },
+                        { "text": "should", "rationale": "'Should' no passado ('should have woken') expressa crítica/arrependimento, e não obrigação ('tinha que').", "isCorrect": false },
+                        { "text": "had to", "rationale": "**'Had to'** (o passado de 'have to') é a forma correta para expressar **obrigação** ou **necessidade** em tempos passados.", "isCorrect": true }
+                    ],
+                    "hint": "Lembre-se de qual modal de obrigação é conjugável para o passado."
+                },
+                {
+                    "questionNumber": 13,
+                    "question": "What is the main function of the preposition after an adjective (Ex: 'famous **for**')?",
+                    "answerOptions": [
+                        { "text": "To make the adjective more emphatic.", "rationale": "A preposição tem uma função sintática de conexão, e não apenas de ênfase.", "isCorrect": false },
+                        { "text": "To connect the adjective to the noun it modifies.", "rationale": "O adjetivo já se conecta ao substantivo, mas a preposição conecta o adjetivo à **causa/objeto/foco** da qualidade.", "isCorrect": false },
+                        { "text": "To link the adjective to the cause, focus, or object that provokes the quality or state described.", "rationale": "A preposição liga o adjetivo ao objeto/causa, como 'tired **of** waiting' (cansado **da** espera) ou 'good **at** math' (bom **em** matemática).", "isCorrect": true },
+                        { "text": "To transform the adjective into an adverb.", "rationale": "A preposição não transforma o adjetivo em advérbio.", "isCorrect": false }
+                    ],
+                    "hint": "Pense no que a preposição introduz na frase depois da qualidade ou estado."
+                },
+                {
+                    "questionNumber": 14,
+                    "question": "Complete the sentence with the correct preposition:\n\nShe is not very good ____ remembering names.",
+                    "answerOptions": [
+                        { "text": "in", "rationale": "'Good in' é incorreto; a preposição correta para habilidades é 'at'.", "isCorrect": false },
+                        { "text": "at", "rationale": "A colocação correta para expressar habilidade em algo é **'good at'** (bom em).", "isCorrect": true },
+                        { "text": "for", "rationale": "'Good for' significa 'bom para' (benefício), o que não se encaixa no contexto de habilidade.", "isCorrect": false },
+                        { "text": "on", "rationale": "'Good on' é incorreto neste contexto.", "isCorrect": false }
+                    ],
+                    "hint": "Esta preposição é usada para indicar o foco da habilidade ou destreza."
+                },
+                {
+                    "questionNumber": 15,
+                    "question": "Which preposition accompanies the adjective 'capable'?\n\nAre you capable ____ managing a large team?",
+                    "answerOptions": [
+                        { "text": "to", "rationale": "O adjetivo 'capable' exige a preposição 'of', e não 'to'.", "isCorrect": false },
+                        { "text": "for", "rationale": "'Capable for' não é a colocação correta.", "isCorrect": false },
+                        { "text": "of", "rationale": "A colocação correta para expressar a capacidade para fazer algo é **'capable of'** (capaz de), seguida pelo Gerund ('managing').", "isCorrect": true },
+                        { "text": "with", "rationale": "'Capable with' é incorreto neste contexto.", "isCorrect": false }
+                    ],
+                    "hint": "A preposição é a mesma que segue 'afraid' ou 'tired' para indicar a causa/objeto."
+                },
+                {
+                    "questionNumber": 16,
+                    "question": "Fill the gap:\n\nIt is difficult to become accustomed ____ the cold weather.",
+                    "answerOptions": [
+                        { "text": "with", "rationale": "'Accustomed with' é incorreto; o par correto é 'accustomed to'.", "isCorrect": false },
+                        { "text": "at", "rationale": "'Accustomed at' é incorreto.", "isCorrect": false },
+                        { "text": "to", "rationale": "A colocação correta para expressar que se está habituado a algo é **'accustomed to'** (habituado a).", "isCorrect": true },
+                        { "text": "by", "rationale": "'Accustomed by' é incorreto.", "isCorrect": false }
+                    ],
+                    "hint": "O 'to' neste caso funciona como uma preposição (embora o verbo seguinte deva ser o Gerund, se houvesse um)."
+                },
+                {
+                    "questionNumber": 17,
+                    "question": "Which preposition accompanies 'angry' when the focus of the anger is a **person**?\n\nHe is angry ____ his sister for taking his car.",
+                    "answerOptions": [
+                        { "text": "about", "rationale": "'Angry about' é usado quando o foco é uma **coisa** ou **situação**, e não uma pessoa.", "isCorrect": false },
+                        { "text": "for", "rationale": "'Angry for' é incorreto.", "isCorrect": false },
+                        { "text": "at / with", "rationale": "Para expressar raiva dirigida a uma **pessoa**, usa-se **'angry at'** ou **'angry with'** (zangado com).", "isCorrect": true },
+                        { "text": "on", "rationale": "'Angry on' é incorreto.", "isCorrect": false }
+                    ],
+                    "hint": "A preposição muda dependendo se está zangado 'com alguém' ou 'sobre algo'."
+                },
+                {
+                    "questionNumber": 18,
+                    "question": "What does the verb 'get' mean when it is followed by an adjective, as in 'It's starting to **get cold**'?",
+                    "answerOptions": [
+                        { "text": "To receive something.", "rationale": "O significado de 'receber' é usado quando 'get' tem um objeto direto, como em 'get a gift'.", "isCorrect": false },
+                        { "text": "To understand or comprehend.", "rationale": "O significado de 'entender' é usado em frases como 'Did you get it?'.", "isCorrect": false },
+                        { "text": "To cause an action (Causative).", "rationale": "O 'Causative get' tem uma estrutura diferente (get + object + past participle).", "isCorrect": false },
+                        { "text": "To change state or 'become'.", "rationale": "Quando 'get' é seguido por um adjetivo (cold, dark, angry), ele funciona como um 'link verb' significando **'become'** (ficar/tornar-se).", "isCorrect": true }
+                    ],
+                    "hint": "Esta função de 'get' descreve uma transição ou mudança."
+                },
+                {
+                    "questionNumber": 19,
+                    "question": "Which sentence correctly uses the **Causative** structure with 'get'?",
+                    "answerOptions": [
+                        { "text": "I got the mechanic fix my car.", "rationale": "O Causative com 'get' exige o **Infinitive com 'to'** para a pessoa (get + person + to infinitive).", "isCorrect": false },
+                        { "text": "I got my car fixed by the mechanic.", "rationale": "A estrutura **'get + object + past participle'** ('get fixed') é usada corretamente para indicar que o objeto foi arranjado por outra pessoa.", "isCorrect": true },
+                        { "text": "I get fixed my car.", "rationale": "A ordem das palavras está incorreta; o objeto ('my car') deve vir entre 'get' e o Particípio Passado.", "isCorrect": false },
+                        { "text": "I got to fix my car.", "rationale": "'Got to fix' significa 'eu tive que consertar' (obrigação), e não o Causative.", "isCorrect": false }
+                    ],
+                    "hint": "O Causative é usado para dizer que alguém fez algo por você ou para você."
+                },
+                {
+                    "questionNumber": 20,
+                    "question": "What is the most common meaning of the phrasal verb 'get over'?",
+                    "answerOptions": [
+                        { "text": "To receive a letter or package.", "rationale": "O significado de 'receber' é usado por 'get' sozinho, não por 'get over'.", "isCorrect": false },
+                        { "text": "To overcome a difficulty or recover from an illness/relationship.", "rationale": "**'Get over'** é comumente usado com o sentido de **superar**, **recuperar-se** ou aceitar algo difícil (e.g., uma perda, uma doença).", "isCorrect": true },
+                        { "text": "To arrive at a destination.", "rationale": "Este significado é expresso por 'get to' ou 'get to a place'.", "isCorrect": false },
+                        { "text": "To get out of bed.", "rationale": "Este significado é expresso pelo phrasal verb 'get up'.", "isCorrect": false }
+                    ],
+                    "hint": "Pense no uso de 'over' como 'por cima de' algo que estava a bloquear ou a afetar você."
+                },
+                {
+                    "questionNumber": 21,
+                    "question": "Select the option that uses 'get' in the sense of **'to understand'** or **'to comprehend'** in the Present Simple:\n\nI didn't ____ the joke until later.",
+                    "answerOptions": [
+                        { "text": "got", "rationale": "O auxiliar 'didn't' exige a forma base ('get'), e não o passado 'got'.", "isCorrect": false },
+                        { "text": "get", "rationale": "Após o auxiliar 'didn't', o verbo deve estar na forma base. **'Get'** é a forma correta e neste contexto significa **'entender'**.", "isCorrect": true },
+                        { "text": "getting", "rationale": "O gerúndio ('getting') não é a forma correta após o auxiliar 'didn't'.", "isCorrect": false },
+                        { "text": "to get", "rationale": "O auxiliar 'didn't' exige a forma base ('get') e não o Infinitive com 'to'.", "isCorrect": false }
+                    ],
+                    "hint": "O 'get' tem um uso informal para perguntar se a mensagem foi recebida e compreendida."
+                },
+                {
+                    "questionNumber": 22,
+                    "question": "Besides giving advice, what is another important function of the modal **'Should'**?",
+                    "answerOptions": [
+                        { "text": "To express absolute certainty about something in the present.", "rationale": "Para certeza absoluta, usa-se 'must' ou 'is/are' ('is certainly'). 'Should' indica apenas expectativa.", "isCorrect": false },
+                        { "text": "To indicate a strict obligation (rule).", "rationale": "Para obrigação rigorosa, usa-se 'must' ou 'have to'. 'Should' é uma obrigação leve/dever.", "isCorrect": false },
+                        { "text": "To express an **expectation** or **probability** (something expected to happen).", "rationale": "**'Should'** é usado para descrever o que se espera que aconteça, como em 'The train should arrive soon' (o comboio deve chegar em breve).", "isCorrect": true },
+                        { "text": "To ask about the ability or possibility of doing something.", "rationale": "Para capacidade, usa-se 'can' ou 'could'.", "isCorrect": false }
+                    ],
+                    "hint": "Esta função é usada para descrever o que é esperado com base em informações ou horários."
+                },
+                {
+                    "questionNumber": 23,
+                    "question": "Which sentence correctly uses **'Should'** to express a **mild obligation** or **moral/social duty**?",
+                    "answerOptions": [
+                        { "text": "You should not smoke in the hospital (Strong prohibition/rule).", "rationale": "Para uma proibição estrita em locais como hospitais, 'mustn't' é mais adequado; 'should' sugere uma recomendação moral.", "isCorrect": false },
+                        { "text": "We should always respect our elders (Moral duty).", "rationale": "**'Should'** é a forma correta e mais natural para expressar um **dever moral** ou uma obrigação socialmente esperada.", "isCorrect": true },
+                        { "text": "I should study for the test, but I don't want to (External necessity).", "rationale": "A frase está correta, mas 'have to' seria mais comum para a necessidade de estudar imposta pelo teste.", "isCorrect": false },
+                        { "text": "You should be a doctor (Logical deduction).", "rationale": "Para uma dedução forte, 'must' seria mais apropriado ('You must be a doctor').", "isCorrect": false }
+                    ],
+                    "hint": "Esta função é usada para descrever o que é 'a coisa certa a fazer'."
+                },
+                {
+                    "questionNumber": 24,
+                    "question": "What is the meaning of using **'Shouldn't have done'** (Ex: 'You shouldn't have said that')?",
+                    "answerOptions": [
+                        { "text": "It's a mild obligation in the past (It wasn't necessary to do that).", "rationale": "A obrigação leve no passado sem ter de fazer é 'didn't have to do'.", "isCorrect": false },
+                        { "text": "It's a criticism, regret, or advice about a **past** action (You shouldn't have done that).", "rationale": "O uso de 'shouldn't have + past participle' refere-se ao **passado** e expressa **crítica** ou **arrependimento** por uma ação que foi feita.", "isCorrect": true },
+                        { "text": "It's a strong deduction about something that happened in the past.", "rationale": "Para dedução forte no passado, usa-se 'must have + past participle'.", "isCorrect": false },
+                        { "text": "It's the lack of necessity in the past (It wasn't necessary).", "rationale": "A falta de necessidade no passado é 'didn't need to do' ou 'didn't have to do'.", "isCorrect": false }
+                    ],
+                    "hint": "Esta estrutura verbal refere-se a uma ação que ocorreu, mas que foi um erro ou algo lamentável."
+                },
+                {
+                    "questionNumber": 25,
+                    "question": "Which option uses 'Should' to express an **expectation** about a future event?\n\nIt's 8:00 AM now, so the store ____ be open already.",
+                    "answerOptions": [
+                        { "text": "must", "rationale": "'Must' indica uma dedução muito forte ou obrigação. 'Should' é mais suave para expectativas baseadas em horários.", "isCorrect": false },
+                        { "text": "should", "rationale": "**'Should'** é usado para expressar uma **expectativa** ou **probabilidade** de que algo já aconteceu ou está para acontecer, com base em conhecimento prévio (como o horário de funcionamento).", "isCorrect": true },
+                        { "text": "can", "rationale": "'Can' é capacidade ou possibilidade. Não exprime a expectativa baseada em rotina.", "isCorrect": false },
+                        { "text": "has to", "rationale": "'Has to' indica obrigação ('tem que estar aberto'), e não a expectativa suave ('deve estar aberto').", "isCorrect": false }
+                    ],
+                    "hint": "A expectativa é baseada na suposição de que tudo está a decorrer conforme o planeado (o horário)."
+                }
+            ];
+
+            // Function to load and render the quiz on the page
+            function renderQuiz() {
+                const quizForm = document.getElementById('quiz-form');
+                quizForm.innerHTML = quizData.map((q, qIndex) => `
+                    <div id="question-${qIndex}" class="question-block p-6 border border-gray-200 rounded-xl shadow-lg transition duration-300 hover:shadow-xl bg-gray-50">
+                        <p class="text-lg font-semibold text-gray-800 mb-4">${q.questionNumber}.</p>
+                        <p class="text-gray-900 whitespace-pre-wrap mb-4">${q.question}</p>
+
+                        <div class="space-y-3">
+                            ${q.answerOptions.map((option, oIndex) => `
+                                <label for="q${qIndex}o${oIndex}" class="flex items-start p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-indigo-50 transition duration-150 shadow-sm option-label">
+                                    <input type="radio" id="q${qIndex}o${oIndex}" name="question-${qIndex}" value="${oIndex}" class="mt-1 h-4 w-4 text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">${option.text}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+
+                        <!-- Feedback Area (Hidden by default) -->
+                        <div id="feedback-${qIndex}" class="mt-4 p-4 rounded-lg hidden">
+                            <p class="font-bold text-lg mb-2" id="result-status-${qIndex}"></p>
+                            <div class="text-sm">
+                                <p class="font-semibold text-warning" id="hint-text-${qIndex}"></p>
+                                <p class="mt-2 text-gray-700 font-medium">Explicação (Rationale):</p>
+                                <p id="rationale-text-${qIndex}" class="text-gray-600 whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Function to check answers
+            function checkAnswers(event) {
+                event.preventDefault();
+                let score = 0;
+                const totalQuestions = quizData.length;
+
+                quizData.forEach((q, qIndex) => {
+                    const selectedOptionElement = document.querySelector(`input[name="question-${qIndex}"]:checked`);
+                    const questionBlock = document.getElementById(`question-${qIndex}`);
+                    const feedbackArea = document.getElementById(`feedback-${qIndex}`);
+                    const resultStatus = document.getElementById(`result-status-${qIndex}`);
+                    const rationaleText = document.getElementById(`rationale-text-${qIndex}`);
+                    const hintText = document.getElementById(`hint-text-${qIndex}`);
+
+                    // Reset classes
+                    questionBlock.classList.remove('border-correct', 'border-incorrect');
+                    
+                    // Display feedback area
+                    feedbackArea.classList.remove('hidden', 'bg-correct', 'bg-incorrect', 'bg-yellow-100');
+                    resultStatus.classList.remove('text-correct', 'text-incorrect');
+                    
+                    // Find the correct answer and the selected option
+                    const correctAnswerIndex = q.answerOptions.findIndex(opt => opt.isCorrect);
+                    const selectedIndex = selectedOptionElement ? parseInt(selectedOptionElement.value) : -1;
+
+                    // Apply visual feedback to all options
+                    q.answerOptions.forEach((opt, oIndex) => {
+                        const label = document.querySelector(`label[for="q${qIndex}o${oIndex}"]`);
+                        label.classList.remove('bg-correct', 'bg-incorrect', 'border-correct', 'border-incorrect', 'bg-red-50', 'bg-green-50');
+
+                        if (oIndex === correctAnswerIndex) {
+                            // If correct (always green)
+                            label.classList.add('bg-green-50', 'border-correct', 'font-bold');
+                            
+                        } else if (oIndex === selectedIndex) {
+                            // If selected and incorrect (red)
+                            label.classList.add('bg-red-50', 'border-incorrect');
+                        }
+                    });
+
+                    // Check if the student answered
+                    if (selectedIndex === -1) {
+                        questionBlock.classList.add('border-warning');
+                        feedbackArea.classList.add('bg-yellow-100', 'text-warning');
+                        resultStatus.textContent = 'Not Answered. Please select an option.'; // English
+                        rationaleText.textContent = q.answerOptions[correctAnswerIndex].rationale;
+                        hintText.textContent = `Dica: ${q.hint}`;
+                        return; // Skip to the next question
+                    }
+
+                    // Check if the answer is correct
+                    if (selectedIndex === correctAnswerIndex) {
+                        score++;
+                        questionBlock.classList.add('border-correct');
+                        feedbackArea.classList.add('bg-green-100');
+                        resultStatus.classList.add('text-correct');
+                        resultStatus.textContent = '✅ Correct Answer!'; // English
+                    } else {
+                        questionBlock.classList.add('border-incorrect');
+                        feedbackArea.classList.add('bg-red-100');
+                        resultStatus.classList.add('text-incorrect');
+                        resultStatus.textContent = '❌ Incorrect Answer.'; // English
+                    }
+
+                    // Fill Rationale and Hint
+                    rationaleText.textContent = q.answerOptions[correctAnswerIndex].rationale;
+                    hintText.textContent = `Dica: ${q.hint}`;
+
+                    // Disable radio buttons to prevent further attempts
+                    document.querySelectorAll(`input[name="question-${qIndex}"]`).forEach(input => input.disabled = true);
+                });
+
+                // Display final score
+                const scoreValue = document.getElementById('score-value');
+                scoreValue.textContent = `${score}/${totalQuestions}`;
+                document.getElementById('score-summary').classList.remove('hidden');
+
+                // Smooth scroll to the score summary
+                document.getElementById('score-summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Start the quiz when the page loads
+            window.onload = renderQuiz;
+        </script>
+
+    </div>
+</body>
+</html>
